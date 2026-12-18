@@ -17,45 +17,109 @@ document.addEventListener("DOMContentLoaded", function () {
     const closeButton = document.getElementById("closeModalButton");
     const cancelButton = document.getElementById("cancelModalButton");
 
-    let previousFocus = null;
+    const modalTitle = document.getElementById("modalTitle");
+    const saveButton = document.getElementById("savePlaylistButton");
 
-    // Open the modal
-    function openModal() {
+    let previousFocus = null;
+    let editingPlaylistId = null;
+
+    // ==============================
+    // OPEN CREATE MODAL
+    // ==============================
+
+    function openCreateModal() {
 
         previousFocus = document.activeElement;
 
-        modal.hidden = false;
+        editingPlaylistId = null;
+
+        form.reset();
+
+        modalTitle.textContent = "Create a Playlist";
+        saveButton.textContent = "Create Playlist";
+
         errorMessage.textContent = "";
+
+        modal.hidden = false;
 
         nameInput.focus();
     }
 
-    // Close the modal
+    // ==============================
+    // OPEN EDIT MODAL
+    // ==============================
+
+    function openEditModal(id) {
+
+        const playlists = window.PlaylistManager.getAll();
+
+        const playlist = playlists.find(
+            item => item.id === id
+        );
+
+        if (!playlist) {
+            alert("Playlist not found.");
+            return;
+        }
+
+        previousFocus = document.activeElement;
+
+        editingPlaylistId = id;
+
+        nameInput.value = playlist.name;
+        descriptionInput.value = playlist.description;
+        coverInput.value = playlist.cover;
+
+        modalTitle.textContent = "Edit Playlist";
+        saveButton.textContent = "Save Changes";
+
+        errorMessage.textContent = "";
+
+        modal.hidden = false;
+
+        nameInput.focus();
+    }
+
+    // ==============================
+    // CLOSE MODAL
+    // ==============================
+
     function closeModal() {
 
         modal.hidden = true;
+
         form.reset();
+
+        editingPlaylistId = null;
+
         errorMessage.textContent = "";
 
         if (previousFocus) {
             previousFocus.focus();
         }
+
     }
 
-    // Connect both Create Playlist buttons
+    // ==============================
+    // CREATE BUTTONS
+    // ==============================
+
     const createButtons = document.querySelectorAll(
-    ".sidebar-section .sidebar-action:first-of-type, .welcome-section .primary-button"
-);
+        ".sidebar-section .sidebar-action:first-of-type, .welcome-section .primary-button"
+    );
 
     createButtons.forEach(button => {
-        button.addEventListener("click", openModal);
+        button.addEventListener("click", openCreateModal);
     });
 
-    // Close buttons
+    // ==============================
+    // MODAL CLOSE EVENTS
+    // ==============================
+
     closeButton.addEventListener("click", closeModal);
+
     cancelButton.addEventListener("click", closeModal);
 
-    // Close when clicking outside the modal
     modal.addEventListener("click", function (event) {
 
         if (event.target === modal) {
@@ -64,7 +128,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Close using Escape
     document.addEventListener("keydown", function (event) {
 
         if (event.key === "Escape" && !modal.hidden) {
@@ -73,44 +136,119 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Handle playlist creation
+    // ==============================
+    // SAVE PLAYLIST
+    // ==============================
+
     form.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
         const name = nameInput.value.trim();
+
         const description = descriptionInput.value.trim();
+
         const cover = coverInput.value;
 
         errorMessage.textContent = "";
 
         if (!name) {
-            errorMessage.textContent = "Please enter a playlist name.";
+
+            errorMessage.textContent =
+                "Please enter a playlist name.";
+
             nameInput.focus();
+
             return;
         }
 
-        const result = window.PlaylistManager.create(
-            name,
-            description,
-            cover
-        );
+        let result;
+
+        if (editingPlaylistId) {
+
+            result = window.PlaylistManager.update(
+                editingPlaylistId,
+                name,
+                description,
+                cover
+            );
+
+        } else {
+
+            result = window.PlaylistManager.create(
+                name,
+                description,
+                cover
+            );
+
+        }
 
         if (!result.success) {
+
             errorMessage.textContent = result.message;
+
             nameInput.focus();
+
             return;
         }
 
-        // Refresh the playlist display
         window.PlaylistUI.renderPlaylists();
 
-        // Close the form
         closeModal();
 
     });
 
-    // Display previously saved playlists
+    // ==============================
+    // EDIT AND DELETE BUTTON EVENTS
+    // ==============================
+
+    document.getElementById("playlistGrid").addEventListener(
+        "click",
+        function (event) {
+
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) {
+                return;
+            }
+
+            const action = button.dataset.action;
+            const id = button.dataset.id;
+
+            if (action === "edit") {
+
+                openEditModal(id);
+
+            }
+
+            if (action === "delete") {
+
+                const confirmed = confirm(
+                    "Are you sure you want to delete this playlist? This action cannot be undone."
+                );
+
+                if (!confirmed) {
+                    return;
+                }
+
+                const result = window.PlaylistManager.delete(id);
+
+                if (!result.success) {
+                    alert(result.message);
+                    return;
+                }
+
+                window.PlaylistUI.renderPlaylists();
+
+            }
+
+        }
+    );
+
+    // ==============================
+    // INITIALIZE APPLICATION
+    // ==============================
+
     window.PlaylistUI.renderPlaylists();
 
 });
