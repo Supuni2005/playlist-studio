@@ -222,3 +222,134 @@ a:focus-visible {
     }
 
 }
+
+
+/* ==============================
+   MUSIC LIBRARY
+============================== */
+
+.music-library-section {
+    margin-top: 40px;
+}
+
+.music-library-section .section-heading p {
+    color: #b3b3b3;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.music-toolbar {
+    display: flex;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.music-toolbar input,
+.music-toolbar select {
+    background: #242424;
+    color: #ffffff;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 13px 15px;
+    font-size: 14px;
+    outline: none;
+}
+
+.music-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-toolbar input::placeholder {
+    color: #b3b3b3;
+}
+
+.music-toolbar input:focus,
+.music-toolbar select:focus {
+    border-color: #1db954;
+}
+
+.music-toolbar select {
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.song-card {
+    background: #181818;
+    border-radius: 10px;
+    padding: 15px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    min-width: 0;
+}
+
+.song-card:hover {
+    background: #282828;
+    transform: translateY(-3px);
+}
+
+.song-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.song-cover.cover-green {
+    background: linear-gradient(135deg, #1db954, #075e32);
+}
+
+.song-cover.cover-orange {
+    background: linear-gradient(135deg, #ff9f43, #9c3d00);
+}
+
+.song-cover.cover-blue {
+    background: linear-gradient(135deg, #3498db, #192a56);
+}
+
+.song-cover.cover-purple {
+    background: linear-gradient(135deg, #9b59b6, #4a235a);
+}
+
+.song-cover.cover-pink {
+    background: linear-gradient(135deg, #ff6b9d, #8e2452);
+}
+
+.song-info h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.song-info p {
+    color: #b3b3b3;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.song-genre {
+    display: inline-block;
+    margin-top: 10px;
+    color: #1db954;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.song-empty-state {
+    grid-column: 1 / -1;
+    color: #b3b3b3;
+    text-align: center;
+    padding: 35px 15px;
+    background: #181818;
+    border-radius: 10px;
+}

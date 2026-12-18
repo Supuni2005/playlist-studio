@@ -23,6 +23,7 @@
     <script src="js/search.js" defer></script>
     <script src="js/ui.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/music-ui.js" defer></script>
 
 </head>
 
@@ -261,20 +262,41 @@
 
                 <!-- MUSIC CATALOGUE -->
 
-                <section class="content-section">
+                
+<section class="content-section music-library-section" id="musicLibrary">
+    <div class="section-heading">
+        <div>
+            <h2>Explore Music</h2>
+            <p>Discover songs for your playlists.</p>
+        </div>
+        <span id="songCount">12 songs</span>
+    </div>
 
-                    <div class="section-heading">
+    <div class="music-toolbar">
+        <input
+            type="search"
+            id="songSearch"
+            placeholder="Search songs, artists, albums..."
+            aria-label="Search music"
+        >
 
-                        <h2>Explore Music</h2>
-                        <a href="#">View catalogue</a>
+        <select id="genreFilter" aria-label="Filter songs by genre">
+            <option value="All">All Genres</option>
+            <option value="Pop">Pop</option>
+            <option value="Indie">Indie</option>
+            <option value="Electronic">Electronic</option>
+            <option value="Alternative">Alternative</option>
+            <option value="R&B">R&B</option>
+            <option value="Acoustic">Acoustic</option>
+            <option value="Rock">Rock</option>
+        </select>
+    </div>
 
-                    </div>
+    <div class="song-grid" id="songGrid">
+        <p>Loading music...</p>
+    </div>
+</section>
 
-                    <p class="catalogue-description">
-                        Discover songs and add them to your playlists.
-                    </p>
-
-                </section>
 
 
                 <!-- ==============================
