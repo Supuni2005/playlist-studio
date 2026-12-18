@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Playlist Studio - Create and manage your music playlists.">
+    <title>Playlist Studio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/playlists.js" defer></script>
+    <script src="js/songs.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">♫</span>
+                <h2>Playlist Studio</h2>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+
+                <a href="#" class="nav-link active">
+                    <span>⌂</span> Home
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⌕</span> Search
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▤</span> Your Library
+                </a>
+
+            </nav>
+
+            <div class="sidebar-section">
+
+                <h3>Your Collection</h3>
+
+                <button class="sidebar-action" type="button">
+                    <span>＋</span> Create Playlist
+                </button>
+
+                <button class="sidebar-action" type="button">
+                    <span>♡</span> Favourite Songs
+                </button>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Playlist Studio</p>
+                <small>Your music, your way.</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Navigation -->
+            <header class="topbar">
+
+                <div class="navigation-buttons">
+                    <button type="button" aria-label="Go back">‹</button>
+                    <button type="button" aria-label="Go forward">›</button>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="profile-avatar">S</span>
+                    <span class="profile-name">My Account</span>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard -->
+            <section class="dashboard">
+
+                <div class="welcome-section">
+                    <p class="welcome-label">YOUR PERSONAL MUSIC SPACE</p>
+
+                    <h1>Good evening!</h1>
+
+                    <p>
+                        Organize your favourite music and create
+                        playlists that match your mood.
+                    </p>
+
+                    <button class="primary-button" type="button">
+                        + Create Playlist
+                    </button>
+                </div>
+
+
+                <!-- Quick Access -->
+                <section class="content-section">
+
+                    <div class="section-heading">
+                        <h2>Quick Access</h2>
+                        <a href="#">See all</a>
+                    </div>
+
+                    <div class="playlist-grid">
+
+                        <article class="playlist-card">
+                            <div class="playlist-cover cover-one">♫</div>
+                            <div class="playlist-info">
+                                <h3>My Favorites</h3>
+                                <p>Your favourite music collection</p>
+                            </div>
+                        </article>
+
+                        <article class="playlist-card">
+                            <div class="playlist-cover cover-two">☀</div>
+                            <div class="playlist-info">
+                                <h3>Morning Vibes</h3>
+                                <p>Start your day with music</p>
+                            </div>
+                        </article>
+
+                        <article class="playlist-card">
+                            <div class="playlist-cover cover-three">♪</div>
+                            <div class="playlist-info">
+                                <h3>Relax & Chill</h3>
+                                <p>Music for peaceful moments</p>
+                            </div>
+                        </article>
+
+                        <article class="playlist-card">
+                            <div class="playlist-cover cover-four">✦</div>
+                            <div class="playlist-info">
+                                <h3>Workout Mix</h3>
+                                <p>Music to keep you moving</p>
+                            </div>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Recently Updated -->
+                <section class="content-section">
+
+                    <div class="section-heading">
+                        <h2>Recently Updated</h2>
+                        <a href="#">See all</a>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-icon">♫</div>
+                        <h3>Your music journey starts here</h3>
+                        <p>
+                            Create your first playlist and organize
+                            the songs you love.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- Music Catalogue -->
+                <section class="content-section">
+
+                    <div class="section-heading">
+                        <h2>Explore Music</h2>
+                        <a href="#">View catalogue</a>
+                    </div>
+
+                    <p class="catalogue-description">
+                        Discover songs and add them to your playlists.
+                    </p>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

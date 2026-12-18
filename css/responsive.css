@@ -1,0 +1,153 @@
+
+/* ==============================
+   TABLET RESPONSIVENESS
+============================== */
+
+@media (max-width: 1100px) {
+
+    .playlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ==============================
+   SMALL TABLETS
+============================== */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 25px 14px;
+    }
+
+    .logo h2 {
+        font-size: 16px;
+    }
+
+    .dashboard {
+        padding: 20px;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 34px;
+    }
+
+}
+
+/* ==============================
+   MOBILE DEVICES
+============================== */
+
+@media (max-width: 550px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 5px;
+    }
+
+    .nav-link {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    .nav-link span {
+        margin-right: 4px;
+        font-size: 15px;
+    }
+
+    .sidebar-section {
+        display: none;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .topbar {
+        height: 60px;
+        padding: 0 15px;
+    }
+
+    .profile-name {
+        display: none;
+    }
+
+    .dashboard {
+        padding: 20px 15px 40px;
+    }
+
+    .welcome-section {
+        padding: 25px 0 30px;
+    }
+
+    .welcome-section h1 {
+        font-size: 29px;
+    }
+
+    .welcome-section p:not(.welcome-label) {
+        font-size: 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .playlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .playlist-card {
+        padding: 10px;
+    }
+
+    .playlist-cover {
+        height: 110px;
+        font-size: 40px;
+    }
+
+    .playlist-info h3 {
+        font-size: 13px;
+    }
+
+    .playlist-info p {
+        font-size: 11px;
+    }
+
+}
+
+/* ==============================
+   VERY SMALL SCREENS
+============================== */
+
+@media (max-width: 350px) {
+
+    .playlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+}
