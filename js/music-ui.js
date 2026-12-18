@@ -46,7 +46,17 @@ document.addEventListener("DOMContentLoaded", function () {
             genre.className = "song-genre";
             genre.textContent = song.genre;
 
-            info.append(title, artist, album, genre);
+            const addButton = document.createElement("button");
+addButton.type = "button";
+addButton.className = "add-song-button";
+addButton.textContent = "+ Add to Playlist";
+addButton.dataset.songId = song.id;
+addButton.setAttribute(
+    "aria-label",
+    `Add ${song.title} to a playlist`
+);
+
+            info.append(title, artist, album, genre, addButton);
             card.append(cover, info);
             songGrid.appendChild(card);
         });
@@ -65,8 +75,64 @@ document.addEventListener("DOMContentLoaded", function () {
         renderSongs(songs);
     }
 
-    searchInput.addEventListener("input", updateSongDisplay);
-    genreFilter.addEventListener("change", updateSongDisplay);
+    
+searchInput.addEventListener("input", updateSongDisplay);
+genreFilter.addEventListener("change", updateSongDisplay);
 
-    renderSongs(window.SongManager.getAll());
+// Add song to a playlist
+songGrid.addEventListener("click", function (event) {
+
+    const button = event.target.closest(".add-song-button");
+
+    if (!button) {
+        return;
+    }
+
+    const songId = Number(button.dataset.songId);
+    const playlists = window.PlaylistManager.getAll();
+
+    if (playlists.length === 0) {
+        alert("Please create a playlist before adding songs.");
+        return;
+    }
+
+    const playlistOptions = playlists
+        .map((playlist, index) =>
+            `${index + 1}. ${playlist.name}`
+        )
+        .join("\n");
+
+    const choice = prompt(
+        "Choose a playlist by entering its number:\n\n" +
+        playlistOptions
+    );
+
+    if (choice === null) {
+        return;
+    }
+
+    const selectedIndex = Number(choice) - 1;
+
+    if (
+        !Number.isInteger(selectedIndex) ||
+        selectedIndex < 0 ||
+        selectedIndex >= playlists.length
+    ) {
+        alert("Invalid playlist selection.");
+        return;
+    }
+
+    const selectedPlaylist = playlists[selectedIndex];
+
+   const result = window.PlaylistManager.addSong(selectedPlaylist.id, songId);
+
+if (result.success) {
+    window.PlaylistUI.renderPlaylists();
+}
+
+alert(result.message);
+});
+
+renderSongs(window.SongManager.getAll());
+
 });

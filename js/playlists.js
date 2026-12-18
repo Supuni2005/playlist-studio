@@ -122,6 +122,131 @@ window.PlaylistManager = {
         return {
             success: true
         };
+    },
+
+    // ==============================
+    // GET SONGS IN A PLAYLIST
+    // ==============================
+
+    getSongs(playlistId) {
+
+        const playlists = this.getAll();
+
+        const playlist = playlists.find(
+            item => item.id === playlistId
+        );
+
+        if (!playlist) {
+            return [];
+        }
+
+        return playlist.songs || [];
+    },
+
+    // ==============================
+    // ADD SONG TO PLAYLIST
+    // ==============================
+
+    addSong(playlistId, songId) {
+
+        const playlists = this.getAll();
+
+        const playlist = playlists.find(
+            item => item.id === playlistId
+        );
+
+        if (!playlist) {
+            return {
+                success: false,
+                message: "Playlist not found."
+            };
+        }
+
+        const song = window.SongManager.getById(songId);
+
+        if (!song) {
+            return {
+                success: false,
+                message: "Song not found."
+            };
+        }
+
+        if (!playlist.songs) {
+            playlist.songs = [];
+        }
+
+        const alreadyExists = playlist.songs.some(
+            id => Number(id) === Number(songId)
+        );
+
+        if (alreadyExists) {
+            return {
+                success: false,
+                message: "This song is already in the playlist."
+            };
+        }
+
+        playlist.songs.push(song.id);
+        playlist.updatedAt = new Date().toISOString();
+
+        if (!window.PlaylistStorage.savePlaylists(playlists)) {
+            return {
+                success: false,
+                message: "Could not add the song. Please try again."
+            };
+        }
+
+        return {
+            success: true,
+            message: "Song added successfully."
+        };
+    },
+
+    // ==============================
+    // REMOVE SONG FROM PLAYLIST
+    // ==============================
+
+    removeSong(playlistId, songId) {
+
+        const playlists = this.getAll();
+
+        const playlist = playlists.find(
+            item => item.id === playlistId
+        );
+
+        if (!playlist) {
+            return {
+                success: false,
+                message: "Playlist not found."
+            };
+        }
+
+        const originalLength = (playlist.songs || []).length;
+
+        playlist.songs = (playlist.songs || []).filter(
+            id => Number(id) !== Number(songId)
+        );
+
+        if (playlist.songs.length === originalLength) {
+            return {
+                success: false,
+                message: "Song not found in this playlist."
+            };
+        }
+
+        playlist.updatedAt = new Date().toISOString();
+
+        if (!window.PlaylistStorage.savePlaylists(playlists)) {
+            return {
+                success: false,
+                message: "Could not remove the song. Please try again."
+            };
+        }
+
+        return {
+            success: true,
+            message: "Song removed successfully."
+        };
     }
 
 };

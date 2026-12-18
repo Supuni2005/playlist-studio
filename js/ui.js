@@ -71,11 +71,30 @@ window.PlaylistUI = {
             date.textContent =
                 "Created " + new Date(playlist.createdAt).toLocaleDateString();
 
-            info.append(title, description, date);
+            const songCount = document.createElement("p");
+            songCount.className = "playlist-song-count";
+
+            const numberOfSongs = (playlist.songs || []).length;
+
+            songCount.textContent =
+                `${numberOfSongs} ${numberOfSongs === 1 ? "song" : "songs"}`;
+
+            info.append(title, description, date, songCount);
 
             // Action buttons
             const actions = document.createElement("div");
             actions.className = "playlist-actions";
+
+            const viewButton = document.createElement("button");
+            viewButton.type = "button";
+            viewButton.className = "view-playlist-button";
+            viewButton.textContent = "View Playlist";
+            viewButton.dataset.action = "view";
+            viewButton.dataset.id = playlist.id;
+            viewButton.setAttribute(
+                "aria-label",
+                `View ${playlist.name}`
+            );
 
             const editButton = document.createElement("button");
             editButton.type = "button";
@@ -99,7 +118,7 @@ window.PlaylistUI = {
                 `Delete ${playlist.name}`
             );
 
-            actions.append(editButton, deleteButton);
+            actions.append(viewButton, editButton, deleteButton);
 
             card.append(cover, info, actions);
 

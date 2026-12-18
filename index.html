@@ -24,6 +24,7 @@
     <script src="js/ui.js" defer></script>
     <script src="js/app.js" defer></script>
     <script src="js/music-ui.js" defer></script>
+    <script src="js/playlist-details.js" defer></script>
 
 </head>
 
@@ -333,6 +334,32 @@
                     </div>
 
                 </section>
+
+
+<!-- PLAYLIST DETAILS SECTION -->
+
+<section class="content-section playlist-details-section" id="playlistDetails" hidden>
+
+    <div class="section-heading">
+        <div>
+            <h2 id="detailsPlaylistName">Playlist Name</h2>
+            <p id="detailsPlaylistDescription"></p>
+        </div>
+
+        <button type="button" class="back-button" id="backToPlaylistsButton">
+            ← Back to Playlists
+        </button>
+    </div>
+
+    <div class="playlist-song-list" id="playlistSongList">
+        <div class="empty-state">
+            <h3>No songs in this playlist yet</h3>
+            <p>Explore Music and add your favourite songs.</p>
+        </div>
+    </div>
+
+</section>
+
 
             </section>
             <!-- END DASHBOARD -->
