@@ -1,5 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const playlistGrid = document.getElementById("playlistGrid");
     const playlistDetails = document.getElementById("playlistDetails");
     const backButton = document.getElementById("backToPlaylistsButton");
@@ -14,7 +15,31 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentPlaylistId = null;
     let draggedIndex = null;
 
+    // ==============================
+    // ACCESSIBILITY ANNOUNCEMENTS
+    // ==============================
+
+    function announceAccessibility(message) {
+
+        const announcement = document.getElementById(
+            "accessibilityAnnouncements"
+        );
+
+        if (announcement) {
+            announcement.textContent = "";
+
+            setTimeout(function () {
+                announcement.textContent = message;
+            }, 50);
+        }
+    }
+
+    // ==============================
+    // RENDER PLAYLIST SONGS
+    // ==============================
+
     function renderPlaylistSongs(playlist) {
+
         songList.innerHTML = "";
 
         const songIds = window.PlaylistManager.getSongs(playlist.id);
@@ -30,11 +55,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         songIds.forEach(function (songId, index) {
+
             const song = window.SongManager.getById(songId);
 
             if (!song) return;
 
             const songRow = document.createElement("div");
+
             songRow.className = "playlist-song-row";
             songRow.draggable = true;
             songRow.dataset.index = index;
@@ -51,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <span class="playlist-song-duration"></span>
 
                 <div class="song-order-actions">
+
                     <button
                         type="button"
                         class="move-song-button"
@@ -70,6 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     >
                         ↓
                     </button>
+
                 </div>
 
                 <button
@@ -83,18 +112,27 @@ document.addEventListener("DOMContentLoaded", function () {
             `;
 
             songRow.querySelector("h4").textContent = song.title;
+
             songRow.querySelector(".playlist-song-info p").textContent =
                 song.artist;
+
             songRow.querySelector(".playlist-song-album").textContent =
                 song.album;
+
             songRow.querySelector(".playlist-song-duration").textContent =
                 song.duration;
 
             songList.appendChild(songRow);
+
         });
     }
 
-    function refreshCurrentPlaylist() {
+    // ==============================
+    // REFRESH PLAYLIST
+    // ==============================
+
+    function refreshCurrentPlaylist(message) {
+
         const playlist = window.PlaylistManager.getAll().find(
             item => item.id === currentPlaylistId
         );
@@ -102,11 +140,31 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!playlist) return;
 
         renderPlaylistSongs(playlist);
+
         window.PlaylistUI.renderPlaylists();
+
+        if (message) {
+            announceAccessibility(message);
+        }
     }
 
+    // ==============================
+    // MOVE SONG
+    // ==============================
+
     function moveSong(fromIndex, toIndex) {
+
         if (!currentPlaylistId) return;
+
+        const songIds = window.PlaylistManager.getSongs(
+            currentPlaylistId
+        );
+
+        const movedSong = window.SongManager.getById(
+            songIds[fromIndex]
+        );
+
+        if (!movedSong) return;
 
         const result = window.PlaylistManager.reorderSongs(
             currentPlaylistId,
@@ -119,10 +177,18 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        refreshCurrentPlaylist();
+        refreshCurrentPlaylist(
+            `${movedSong.title} moved to position ${toIndex + 1}.`
+        );
+
     }
 
+    // ==============================
+    // OPEN PLAYLIST DETAILS
+    // ==============================
+
     function openPlaylistDetails(playlistId) {
+
         const playlists = window.PlaylistManager.getAll();
 
         const playlist = playlists.find(
@@ -158,10 +224,17 @@ document.addEventListener("DOMContentLoaded", function () {
             behavior: "smooth",
             block: "start"
         });
+
     }
 
+    // ==============================
+    // VIEW PLAYLIST BUTTON
+    // ==============================
+
     if (playlistGrid) {
+
         playlistGrid.addEventListener("click", function (event) {
+
             const viewButton = event.target.closest(
                 '[data-action="view"]'
             );
@@ -169,15 +242,26 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!viewButton) return;
 
             openPlaylistDetails(viewButton.dataset.id);
+
         });
+
     }
 
-    // Remove songs and move songs using buttons
+    // ==============================
+    // REMOVE AND MOVE SONG BUTTONS
+    // ==============================
+
     songList.addEventListener("click", function (event) {
-        const removeButton = event.target.closest(".remove-song-button");
+
+        const removeButton = event.target.closest(
+            ".remove-song-button"
+        );
 
         if (removeButton && currentPlaylistId) {
+
             const songId = Number(removeButton.dataset.songId);
+
+            const song = window.SongManager.getById(songId);
 
             const result = window.PlaylistManager.removeSong(
                 currentPlaylistId,
@@ -189,15 +273,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            refreshCurrentPlaylist();
-            alert(result.message);
+            refreshCurrentPlaylist(
+                song
+                    ? `${song.title} removed from playlist.`
+                    : "Song removed from playlist."
+            );
+
             return;
         }
 
-        const moveButton = event.target.closest(".move-song-button");
+        const moveButton = event.target.closest(
+            ".move-song-button"
+        );
 
         if (moveButton && currentPlaylistId) {
+
             const row = moveButton.closest(".playlist-song-row");
+
             const fromIndex = Number(row.dataset.index);
 
             const direction = moveButton.dataset.direction;
@@ -207,11 +299,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 : fromIndex + 1;
 
             moveSong(fromIndex, toIndex);
+
         }
+
     });
 
-    // Drag and drop support
+    // ==============================
+    // DRAG AND DROP SUPPORT
+    // ==============================
+
     songList.addEventListener("dragstart", function (event) {
+
         const row = event.target.closest(".playlist-song-row");
 
         if (!row) return;
@@ -222,11 +320,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (event.dataTransfer) {
             event.dataTransfer.effectAllowed = "move";
-            event.dataTransfer.setData("text/plain", String(draggedIndex));
+
+            event.dataTransfer.setData(
+                "text/plain",
+                String(draggedIndex)
+            );
         }
+
     });
 
     songList.addEventListener("dragover", function (event) {
+
         const row = event.target.closest(".playlist-song-row");
 
         if (!row) return;
@@ -236,9 +340,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.dataTransfer) {
             event.dataTransfer.dropEffect = "move";
         }
+
     });
 
     songList.addEventListener("drop", function (event) {
+
         const row = event.target.closest(".playlist-song-row");
 
         if (!row || draggedIndex === null) return;
@@ -248,31 +354,46 @@ document.addEventListener("DOMContentLoaded", function () {
         const targetIndex = Number(row.dataset.index);
 
         moveSong(draggedIndex, targetIndex);
+
         draggedIndex = null;
+
     });
 
     songList.addEventListener("dragend", function () {
+
         draggedIndex = null;
 
         songList.querySelectorAll(".playlist-song-row").forEach(
             row => row.classList.remove("dragging")
         );
+
     });
 
+    // ==============================
+    // BACK TO PLAYLISTS
+    // ==============================
+
     if (backButton) {
+
         backButton.addEventListener("click", function () {
+
             playlistDetails.hidden = true;
 
             if (playlistsSection) {
+
                 playlistsSection.hidden = false;
 
                 playlistsSection.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
                 });
+
             }
 
             currentPlaylistId = null;
+
         });
+
     }
+
 });

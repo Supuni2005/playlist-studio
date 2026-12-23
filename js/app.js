@@ -96,10 +96,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
         errorMessage.textContent = "";
 
-        if (previousFocus) {
+        if (previousFocus && document.contains(previousFocus)) {
             previousFocus.focus();
         }
+
+        previousFocus = null;
     }
+
+    // ==============================
+    // KEYBOARD FOCUS MANAGEMENT
+    // ==============================
+
+    modal.addEventListener("keydown", function (event) {
+
+        if (event.key !== "Tab") return;
+
+        const focusableElements = modal.querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+
+        const visibleElements = Array.from(focusableElements).filter(
+            element => element.getClientRects().length > 0
+        );
+
+        if (visibleElements.length === 0) {
+            event.preventDefault();
+            return;
+        }
+
+        const firstElement = visibleElements[0];
+        const lastElement = visibleElements[visibleElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+
+            event.preventDefault();
+            lastElement.focus();
+
+        } else if (
+            !event.shiftKey &&
+            document.activeElement === lastElement
+        ) {
+
+            event.preventDefault();
+            firstElement.focus();
+
+        }
+
+    });
 
     // ==============================
     // CREATE BUTTONS
@@ -125,6 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.target === modal) {
             closeModal();
         }
+
     });
 
     document.addEventListener("keydown", function (event) {
@@ -132,6 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.key === "Escape" && !modal.hidden) {
             closeModal();
         }
+
     });
 
     // ==============================
@@ -176,6 +221,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 description,
                 cover
             );
+
         }
 
         if (!result.success) {
@@ -228,9 +274,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 window.PlaylistUI.renderPlaylists();
+
             }
 
         });
+
     }
 
     // ==============================
@@ -246,20 +294,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!section) return;
 
-        // Hide playlist details when navigating elsewhere
         const playlistDetails = document.getElementById("playlistDetails");
 
         if (playlistDetails) {
             playlistDetails.hidden = true;
         }
 
-        // Show requested section
         section.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
 
-        // Update active navigation link
         navigationLinks.forEach(link => {
             link.classList.remove("active");
         });
@@ -267,11 +312,12 @@ document.addEventListener("DOMContentLoaded", function () {
         if (activeLink && activeLink.classList.contains("nav-link")) {
             activeLink.classList.add("active");
         }
+
     }
 
     navigationButtons.forEach(button => {
 
-        button.addEventListener("click", function (event) {
+        button.addEventListener("click", function () {
 
             const action = button.dataset.nav;
 
