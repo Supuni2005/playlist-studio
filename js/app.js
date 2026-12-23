@@ -24,8 +24,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const playlistGrid = document.getElementById("playlistGrid");
 
+    const appContainer = document.querySelector(".app-container");
+
     let previousFocus = null;
     let editingPlaylistId = null;
+    let previousInertState = false;
+
+    // ==============================
+    // ACCESSIBLE FOCUS MANAGEMENT
+    // ==============================
+
+    function getFocusableElements() {
+
+        const elements = modal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+
+        return Array.from(elements).filter(element => {
+
+            return (
+                element.getClientRects().length > 0 &&
+                !element.closest("[hidden]") &&
+                element.getAttribute("aria-hidden") !== "true"
+            );
+
+        });
+
+    }
 
     // ==============================
     // CLEAR VALIDATION ERRORS
@@ -64,6 +89,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         previousFocus = document.activeElement;
 
+        if (appContainer) {
+            previousInertState = appContainer.inert;
+            appContainer.inert = true;
+        }
+
         editingPlaylistId = null;
 
         form.reset();
@@ -98,6 +128,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         previousFocus = document.activeElement;
 
+        if (appContainer) {
+            previousInertState = appContainer.inert;
+            appContainer.inert = true;
+        }
+
         editingPlaylistId = id;
 
         nameInput.value = playlist.name;
@@ -123,6 +158,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         modal.hidden = true;
 
+        if (appContainer) {
+            appContainer.inert = previousInertState;
+        }
+
         form.reset();
 
         editingPlaylistId = null;
@@ -145,13 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (event.key !== "Tab") return;
 
-        const focusableElements = modal.querySelectorAll(
-            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-        );
-
-        const visibleElements = Array.from(focusableElements).filter(
-            element => element.getClientRects().length > 0
-        );
+        const visibleElements = getFocusableElements();
 
         if (visibleElements.length === 0) {
             event.preventDefault();
@@ -161,7 +194,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const firstElement = visibleElements[0];
         const lastElement = visibleElements[visibleElements.length - 1];
 
-        if (event.shiftKey && document.activeElement === firstElement) {
+        if (
+            event.shiftKey &&
+            document.activeElement === firstElement
+        ) {
 
             event.preventDefault();
             lastElement.focus();
@@ -175,6 +211,33 @@ document.addEventListener("DOMContentLoaded", function () {
             firstElement.focus();
 
         }
+
+    });
+
+    // ==============================
+    // PREVENT FOCUS LEAVING MODAL
+    // ==============================
+
+    modal.addEventListener("focusout", function () {
+
+        if (modal.hidden) return;
+
+        setTimeout(function () {
+
+            if (
+                !modal.hidden &&
+                !modal.contains(document.activeElement)
+            ) {
+
+                const focusableElements = getFocusableElements();
+
+                if (focusableElements.length > 0) {
+                    focusableElements[0].focus();
+                }
+
+            }
+
+        }, 0);
 
     });
 
@@ -250,8 +313,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const name = nameInput.value.trim();
         const description = descriptionInput.value.trim();
         const cover = coverInput.value;
-
-        // Validate playlist name
 
         if (!name) {
 
