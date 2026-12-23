@@ -55,9 +55,7 @@ window.PlaylistManager = {
 
         const playlists = this.getAll();
 
-        const playlist = playlists.find(
-            item => item.id === id
-        );
+        const playlist = playlists.find(item => item.id === id);
 
         if (!playlist) {
             return {
@@ -119,22 +117,14 @@ window.PlaylistManager = {
             };
         }
 
-        return {
-            success: true
-        };
+        return { success: true };
     },
-
-    // ==============================
-    // TOGGLE PLAYLIST FAVORITE
-    // ==============================
 
     toggleFavorite(id) {
 
         const playlists = this.getAll();
 
-        const playlist = playlists.find(
-            item => item.id === id
-        );
+        const playlist = playlists.find(item => item.id === id);
 
         if (!playlist) {
             return {
@@ -161,10 +151,6 @@ window.PlaylistManager = {
         };
     },
 
-    // ==============================
-    // GET SONGS IN A PLAYLIST
-    // ==============================
-
     getSongs(playlistId) {
 
         const playlists = this.getAll();
@@ -179,10 +165,6 @@ window.PlaylistManager = {
 
         return playlist.songs || [];
     },
-
-    // ==============================
-    // ADD SONG TO PLAYLIST
-    // ==============================
 
     addSong(playlistId, songId) {
 
@@ -239,10 +221,6 @@ window.PlaylistManager = {
         };
     },
 
-    // ==============================
-    // REMOVE SONG FROM PLAYLIST
-    // ==============================
-
     removeSong(playlistId, songId) {
 
         const playlists = this.getAll();
@@ -283,6 +261,68 @@ window.PlaylistManager = {
         return {
             success: true,
             message: "Song removed successfully."
+        };
+    },
+
+    // ==============================
+    // REORDER SONGS IN A PLAYLIST
+    // ==============================
+
+    reorderSongs(playlistId, fromIndex, toIndex) {
+
+        const playlists = this.getAll();
+
+        const playlist = playlists.find(
+            item => item.id === playlistId
+        );
+
+        if (!playlist) {
+            return {
+                success: false,
+                message: "Playlist not found."
+            };
+        }
+
+        const songs = [...(playlist.songs || [])];
+
+        if (
+            !Number.isInteger(fromIndex) ||
+            !Number.isInteger(toIndex) ||
+            fromIndex < 0 ||
+            toIndex < 0 ||
+            fromIndex >= songs.length ||
+            toIndex >= songs.length
+        ) {
+            return {
+                success: false,
+                message: "Invalid song position."
+            };
+        }
+
+        if (fromIndex === toIndex) {
+            return {
+                success: true,
+                message: "Song order unchanged."
+            };
+        }
+
+        const movedSong = songs.splice(fromIndex, 1)[0];
+
+        songs.splice(toIndex, 0, movedSong);
+
+        playlist.songs = songs;
+        playlist.updatedAt = new Date().toISOString();
+
+        if (!window.PlaylistStorage.savePlaylists(playlists)) {
+            return {
+                success: false,
+                message: "Could not save the new song order. Please try again."
+            };
+        }
+
+        return {
+            success: true,
+            message: "Song order updated successfully."
         };
     }
 
