@@ -655,3 +655,173 @@ a:focus-visible {
     }
 }
 
+
+/* ==============================
+   PLAYLIST SEARCH AND SORT
+============================== */
+
+.playlist-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0 25px;
+}
+
+.playlist-toolbar input {
+    flex: 1;
+    min-width: 0;
+    background: #282828;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-size: 14px;
+    outline: none;
+}
+
+.playlist-toolbar select {
+    background: #282828;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.playlist-toolbar input:focus,
+.playlist-toolbar select:focus {
+    border-color: #1DB954;
+    box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.2);
+}
+
+.playlist-toolbar input::placeholder {
+    color: #aaa;
+}
+
+@media (max-width: 600px) {
+    .playlist-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .playlist-toolbar input,
+    .playlist-toolbar select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* MUSIC SEARCH CLEAR BUTTON */
+
+.music-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.music-search-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+#clearMusicSearch {
+    background: #282828;
+    color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#clearMusicSearch:hover {
+    background: #1DB954;
+    color: #000000;
+    border-color: #1DB954;
+}
+
+@media (max-width: 600px) {
+    .music-search-wrapper {
+        width: 100%;
+    }
+}
+
+
+/* ==============================
+   FAVORITE PLAYLIST BUTTON
+============================== */
+
+.favorite-playlist-button {
+    background: #282828;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-playlist-button:hover {
+    border-color: #1DB954;
+    color: #1DB954;
+}
+
+.favorite-playlist-button.is-favorite {
+    background: rgba(29, 185, 84, 0.15);
+    color: #1DB954;
+    border-color: #1DB954;
+}
+
+.favorite-playlist-button:focus-visible {
+    outline: 2px solid #1DB954;
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   IMPROVED PLAYLIST ACTION LAYOUT
+============================== */
+
+.playlist-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.playlist-actions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.playlist-actions button:focus-visible {
+    outline: 2px solid #1DB954;
+    outline-offset: 3px;
+}
+
+@media (max-width: 400px) {
+    .playlist-actions {
+        gap: 8px;
+    }
+
+    .playlist-actions button {
+        font-size: 12px;
+        padding: 9px 5px;
+    }
+}
+

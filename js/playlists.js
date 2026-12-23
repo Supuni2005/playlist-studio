@@ -125,6 +125,43 @@ window.PlaylistManager = {
     },
 
     // ==============================
+    // TOGGLE PLAYLIST FAVORITE
+    // ==============================
+
+    toggleFavorite(id) {
+
+        const playlists = this.getAll();
+
+        const playlist = playlists.find(
+            item => item.id === id
+        );
+
+        if (!playlist) {
+            return {
+                success: false,
+                message: "Playlist not found."
+            };
+        }
+
+        playlist.favorite = !playlist.favorite;
+
+        if (!window.PlaylistStorage.savePlaylists(playlists)) {
+            return {
+                success: false,
+                message: "Could not update favorite status. Please try again."
+            };
+        }
+
+        return {
+            success: true,
+            favorite: playlist.favorite,
+            message: playlist.favorite
+                ? "Added to favorites."
+                : "Removed from favorites."
+        };
+    },
+
+    // ==============================
     // GET SONGS IN A PLAYLIST
     // ==============================
 

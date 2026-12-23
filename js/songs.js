@@ -9,19 +9,17 @@ window.SongManager = {
     },
 
     search(query) {
-        const searchTerm = query.trim().toLowerCase();
+    const searchTerm = query.trim().toLowerCase();
 
-        if (!searchTerm) {
-            return this.getAll();
-        }
+    if (!searchTerm) return this.getAll();
 
-        return this.getAll().filter(song =>
-            song.title.toLowerCase().includes(searchTerm) ||
-            song.artist.toLowerCase().includes(searchTerm) ||
-            song.album.toLowerCase().includes(searchTerm) ||
-            song.genre.toLowerCase().includes(searchTerm)
-        );
-    },
+    return this.getAll().filter(song =>
+        song.title.toLowerCase().includes(searchTerm) ||
+        song.artist.toLowerCase().includes(searchTerm) ||
+        song.album.toLowerCase().includes(searchTerm) ||
+        song.genre.toLowerCase().includes(searchTerm)
+    );
+},
 
     getByGenre(genre) {
         if (!genre || genre === "All") {

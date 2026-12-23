@@ -20,6 +20,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalTitle = document.getElementById("modalTitle");
     const saveButton = document.getElementById("savePlaylistButton");
 
+    const playlistGrid = document.getElementById("playlistGrid");
+
     let previousFocus = null;
     let editingPlaylistId = null;
 
@@ -97,7 +99,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (previousFocus) {
             previousFocus.focus();
         }
-
     }
 
     // ==============================
@@ -105,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==============================
 
     const createButtons = document.querySelectorAll(
-        ".sidebar-section .sidebar-action:first-of-type, .welcome-section .primary-button"
+        ".sidebar-section [data-nav='create'], .welcome-section .primary-button"
     );
 
     createButtons.forEach(button => {
@@ -117,7 +118,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==============================
 
     closeButton.addEventListener("click", closeModal);
-
     cancelButton.addEventListener("click", closeModal);
 
     modal.addEventListener("click", function (event) {
@@ -125,7 +125,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.target === modal) {
             closeModal();
         }
-
     });
 
     document.addEventListener("keydown", function (event) {
@@ -133,7 +132,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.key === "Escape" && !modal.hidden) {
             closeModal();
         }
-
     });
 
     // ==============================
@@ -145,9 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
         event.preventDefault();
 
         const name = nameInput.value.trim();
-
         const description = descriptionInput.value.trim();
-
         const cover = coverInput.value;
 
         errorMessage.textContent = "";
@@ -180,7 +176,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 description,
                 cover
             );
-
         }
 
         if (!result.success) {
@@ -202,23 +197,19 @@ document.addEventListener("DOMContentLoaded", function () {
     // EDIT AND DELETE BUTTON EVENTS
     // ==============================
 
-    document.getElementById("playlistGrid").addEventListener(
-        "click",
-        function (event) {
+    if (playlistGrid) {
+
+        playlistGrid.addEventListener("click", function (event) {
 
             const button = event.target.closest("button[data-action]");
 
-            if (!button) {
-                return;
-            }
+            if (!button) return;
 
             const action = button.dataset.action;
             const id = button.dataset.id;
 
             if (action === "edit") {
-
                 openEditModal(id);
-
             }
 
             if (action === "delete") {
@@ -227,9 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Are you sure you want to delete this playlist? This action cannot be undone."
                 );
 
-                if (!confirmed) {
-                    return;
-                }
+                if (!confirmed) return;
 
                 const result = window.PlaylistManager.delete(id);
 
@@ -239,11 +228,115 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 window.PlaylistUI.renderPlaylists();
+            }
+
+        });
+    }
+
+    // ==============================
+    // SIDEBAR NAVIGATION
+    // ==============================
+
+    const navigationLinks = document.querySelectorAll(".nav-link");
+    const navigationButtons = document.querySelectorAll("[data-nav]");
+
+    function showSection(sectionId, activeLink) {
+
+        const section = document.getElementById(sectionId);
+
+        if (!section) return;
+
+        // Hide playlist details when navigating elsewhere
+        const playlistDetails = document.getElementById("playlistDetails");
+
+        if (playlistDetails) {
+            playlistDetails.hidden = true;
+        }
+
+        // Show requested section
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        // Update active navigation link
+        navigationLinks.forEach(link => {
+            link.classList.remove("active");
+        });
+
+        if (activeLink && activeLink.classList.contains("nav-link")) {
+            activeLink.classList.add("active");
+        }
+    }
+
+    navigationButtons.forEach(button => {
+
+        button.addEventListener("click", function (event) {
+
+            const action = button.dataset.nav;
+
+            if (action === "create") {
+                openCreateModal();
+                return;
+            }
+
+            if (action === "home") {
+
+                showSection("dashboard", button);
 
             }
 
-        }
-    );
+            if (action === "search") {
+
+                showSection("musicLibrary", button);
+
+                document.getElementById("songSearch").focus();
+
+            }
+
+            if (action === "library") {
+
+                showSection("createdPlaylists", button);
+
+                window.PlaylistUI.favoriteFilter = "all";
+
+                const favoriteFilter = document.getElementById(
+                    "playlistFavoriteFilter"
+                );
+
+                if (favoriteFilter) {
+                    favoriteFilter.value = "all";
+                }
+
+                window.PlaylistUI.renderPlaylists();
+
+            }
+
+            if (action === "favorites") {
+
+                showSection("createdPlaylists", null);
+
+                window.PlaylistUI.favoriteFilter = "favorites";
+
+                const favoriteFilter = document.getElementById(
+                    "playlistFavoriteFilter"
+                );
+
+                if (favoriteFilter) {
+                    favoriteFilter.value = "favorites";
+                }
+
+                window.PlaylistUI.renderPlaylists();
+
+                navigationLinks.forEach(link => {
+                    link.classList.remove("active");
+                });
+
+            }
+
+        });
+
+    });
 
     // ==============================
     // INITIALIZE APPLICATION

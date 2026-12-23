@@ -1,11 +1,15 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const songGrid = document.getElementById("songGrid");
     const songCount = document.getElementById("songCount");
     const searchInput = document.getElementById("songSearch");
     const genreFilter = document.getElementById("genreFilter");
+    const clearSearchButton = document.getElementById("clearMusicSearch");
 
+    // Display songs
     function renderSongs(songs) {
+
         songGrid.innerHTML = "";
 
         songCount.textContent =
@@ -22,6 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         songs.forEach(song => {
+
             const card = document.createElement("article");
             card.className = "song-card";
 
@@ -47,92 +52,115 @@ document.addEventListener("DOMContentLoaded", function () {
             genre.textContent = song.genre;
 
             const addButton = document.createElement("button");
-addButton.type = "button";
-addButton.className = "add-song-button";
-addButton.textContent = "+ Add to Playlist";
-addButton.dataset.songId = song.id;
-addButton.setAttribute(
-    "aria-label",
-    `Add ${song.title} to a playlist`
-);
+            addButton.type = "button";
+            addButton.className = "add-song-button";
+            addButton.textContent = "+ Add to Playlist";
+            addButton.dataset.songId = song.id;
+
+            addButton.setAttribute(
+                "aria-label",
+                `Add ${song.title} to a playlist`
+            );
 
             info.append(title, artist, album, genre, addButton);
             card.append(cover, info);
             songGrid.appendChild(card);
+
         });
     }
 
+    // Search and genre filtering
     function updateSongDisplay() {
-        const query = searchInput.value;
+
+        const query = searchInput.value.trim();
         const genre = genreFilter.value;
 
         let songs = window.SongManager.search(query);
 
         if (genre !== "All") {
-            songs = songs.filter(song => song.genre === genre);
+            songs = songs.filter(
+                song => song.genre === genre
+            );
         }
 
         renderSongs(songs);
     }
 
-    
-searchInput.addEventListener("input", updateSongDisplay);
-genreFilter.addEventListener("change", updateSongDisplay);
+    // Search events
+    searchInput.addEventListener("input", updateSongDisplay);
+    genreFilter.addEventListener("change", updateSongDisplay);
 
-// Add song to a playlist
-songGrid.addEventListener("click", function (event) {
+    // Clear search and filters
+    if (clearSearchButton) {
 
-    const button = event.target.closest(".add-song-button");
+        clearSearchButton.addEventListener("click", function () {
 
-    if (!button) {
-        return;
+            searchInput.value = "";
+            genreFilter.value = "All";
+
+            updateSongDisplay();
+
+            searchInput.focus();
+
+        });
+
     }
 
-    const songId = Number(button.dataset.songId);
-    const playlists = window.PlaylistManager.getAll();
+    // Add song to playlist
+    songGrid.addEventListener("click", function (event) {
 
-    if (playlists.length === 0) {
-        alert("Please create a playlist before adding songs.");
-        return;
-    }
+        const button = event.target.closest(".add-song-button");
 
-    const playlistOptions = playlists
-        .map((playlist, index) =>
-            `${index + 1}. ${playlist.name}`
-        )
-        .join("\n");
+        if (!button) return;
 
-    const choice = prompt(
-        "Choose a playlist by entering its number:\n\n" +
-        playlistOptions
-    );
+        const songId = Number(button.dataset.songId);
+        const playlists = window.PlaylistManager.getAll();
 
-    if (choice === null) {
-        return;
-    }
+        if (playlists.length === 0) {
+            alert("Please create a playlist before adding songs.");
+            return;
+        }
 
-    const selectedIndex = Number(choice) - 1;
+        const playlistOptions = playlists
+            .map((playlist, index) =>
+                `${index + 1}. ${playlist.name}`
+            )
+            .join("\n");
 
-    if (
-        !Number.isInteger(selectedIndex) ||
-        selectedIndex < 0 ||
-        selectedIndex >= playlists.length
-    ) {
-        alert("Invalid playlist selection.");
-        return;
-    }
+        const choice = prompt(
+            "Choose a playlist by entering its number:\n\n" +
+            playlistOptions
+        );
 
-    const selectedPlaylist = playlists[selectedIndex];
+        if (choice === null) return;
 
-   const result = window.PlaylistManager.addSong(selectedPlaylist.id, songId);
+        const selectedIndex = Number(choice) - 1;
 
-if (result.success) {
-    window.PlaylistUI.renderPlaylists();
-}
+        if (
+            !Number.isInteger(selectedIndex) ||
+            selectedIndex < 0 ||
+            selectedIndex >= playlists.length
+        ) {
+            alert("Invalid playlist selection.");
+            return;
+        }
 
-alert(result.message);
-});
+        const selectedPlaylist = playlists[selectedIndex];
 
-renderSongs(window.SongManager.getAll());
+        const result = window.PlaylistManager.addSong(
+            selectedPlaylist.id,
+            songId
+        );
+
+        if (result.success) {
+            window.PlaylistUI.renderPlaylists();
+        }
+
+        alert(result.message);
+
+    });
+
+    // Initial display
+    renderSongs(window.SongManager.getAll());
 
 });

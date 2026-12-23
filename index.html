@@ -5,17 +5,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Playlist Studio - Create and manage your music playlists.">
 
     <title>Playlist Studio</title>
 
-    <!-- CSS Files -->
+    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
 
-    <!-- JavaScript Files -->
+    <!-- JavaScript -->
     <script src="js/data.js" defer></script>
     <script src="js/storage.js" defer></script>
     <script src="js/playlists.js" defer></script>
@@ -25,479 +24,448 @@
     <script src="js/app.js" defer></script>
     <script src="js/music-ui.js" defer></script>
     <script src="js/playlist-details.js" defer></script>
-
 </head>
 
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <!-- ==============================
-             SIDEBAR
-        ============================== -->
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-        <aside class="sidebar">
-
-            <div class="logo">
-                <span class="logo-icon">♫</span>
-                <h2>Playlist Studio</h2>
-            </div>
-
-            <nav class="sidebar-nav" aria-label="Main navigation">
-
-                <a href="#" class="nav-link active">
-                    <span>⌂</span> Home
-                </a>
-
-                <a href="#" class="nav-link">
-                    <span>⌕</span> Search
-                </a>
-
-                <a href="#" class="nav-link">
-                    <span>▤</span> Your Library
-                </a>
-
-            </nav>
-
-            <div class="sidebar-section">
-
-                <h3>Your Collection</h3>
-
-                <button class="sidebar-action" type="button">
-                    <span>＋</span> Create Playlist
-                </button>
-
-                <button class="sidebar-action" type="button">
-                    <span>♡</span> Favourite Songs
-                </button>
-
-            </div>
-
-            <div class="sidebar-footer">
-                <p>Playlist Studio</p>
-                <small>Your music, your way.</small>
-            </div>
-
-        </aside>
-
-
-        <!-- ==============================
-             MAIN CONTENT
-        ============================== -->
-
-        <main class="main-content">
-
-            <!-- TOP BAR -->
-
-            <header class="topbar">
-
-                <div class="navigation-buttons">
-
-                    <button type="button" aria-label="Go back">
-                        ‹
-                    </button>
-
-                    <button type="button" aria-label="Go forward">
-                        ›
-                    </button>
-
-                </div>
-
-                <div class="topbar-actions">
-
-                    <span class="profile-avatar">S</span>
-                    <span class="profile-name">My Account</span>
-
-                </div>
-
-            </header>
-
-
-            <!-- ==============================
-                 DASHBOARD
-            ============================== -->
-
-            <section class="dashboard">
-
-                <!-- WELCOME SECTION -->
-
-                <div class="welcome-section">
-
-                    <p class="welcome-label">
-                        YOUR PERSONAL MUSIC SPACE
-                    </p>
-
-                    <h1>Good evening!</h1>
-
-                    <p>
-                        Organize your favourite music and create
-                        playlists that match your mood.
-                    </p>
-
-                    <button class="primary-button" type="button">
-                        + Create Playlist
-                    </button>
-
-                </div>
-
-
-                <!-- QUICK ACCESS -->
-
-                <section class="content-section">
-
-                    <div class="section-heading">
-
-                        <h2>Quick Access</h2>
-                        <a href="#">See all</a>
-
-                    </div>
-
-                    <div class="playlist-grid">
-
-                        <article class="playlist-card">
-
-                            <div class="playlist-cover cover-one">
-                                ♫
-                            </div>
-
-                            <div class="playlist-info">
-
-                                <h3>My Favorites</h3>
-
-                                <p>
-                                    Your favourite music collection
-                                </p>
-
-                            </div>
-
-                        </article>
-
-
-                        <article class="playlist-card">
-
-                            <div class="playlist-cover cover-two">
-                                ☀
-                            </div>
-
-                            <div class="playlist-info">
-
-                                <h3>Morning Vibes</h3>
-
-                                <p>
-                                    Start your day with music
-                                </p>
-
-                            </div>
-
-                        </article>
-
-
-                        <article class="playlist-card">
-
-                            <div class="playlist-cover cover-three">
-                                ♪
-                            </div>
-
-                            <div class="playlist-info">
-
-                                <h3>Relax & Chill</h3>
-
-                                <p>
-                                    Music for peaceful moments
-                                </p>
-
-                            </div>
-
-                        </article>
-
-
-                        <article class="playlist-card">
-
-                            <div class="playlist-cover cover-four">
-                                ✦
-                            </div>
-
-                            <div class="playlist-info">
-
-                                <h3>Workout Mix</h3>
-
-                                <p>
-                                    Music to keep you moving
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                </section>
-
-
-                <!-- RECENTLY UPDATED -->
-
-                <section class="content-section">
-
-                    <div class="section-heading">
-
-                        <h2>Recently Updated</h2>
-                        <a href="#">See all</a>
-
-                    </div>
-
-                    <div class="empty-state">
-
-                        <div class="empty-icon">♫</div>
-
-                        <h3>Your music journey starts here</h3>
-
-                        <p>
-                            Create your first playlist and organize
-                            the songs you love.
-                        </p>
-
-                    </div>
-
-                </section>
-
-
-                <!-- MUSIC CATALOGUE -->
-
-                
-<section class="content-section music-library-section" id="musicLibrary">
-    <div class="section-heading">
-        <div>
-            <h2>Explore Music</h2>
-            <p>Discover songs for your playlists.</p>
+        <div class="logo">
+            <span class="logo-icon">♫</span>
+            <h2>Playlist Studio</h2>
         </div>
-        <span id="songCount">12 songs</span>
-    </div>
 
-    <div class="music-toolbar">
-        <input
-            type="search"
-            id="songSearch"
-            placeholder="Search songs, artists, albums..."
-            aria-label="Search music"
-        >
+        <nav class="sidebar-nav" aria-label="Main navigation">
 
-        <select id="genreFilter" aria-label="Filter songs by genre">
-            <option value="All">All Genres</option>
-            <option value="Pop">Pop</option>
-            <option value="Indie">Indie</option>
-            <option value="Electronic">Electronic</option>
-            <option value="Alternative">Alternative</option>
-            <option value="R&B">R&B</option>
-            <option value="Acoustic">Acoustic</option>
-            <option value="Rock">Rock</option>
-        </select>
-    </div>
+            <a href="#dashboard" class="nav-link active" data-nav="home">
+                <span>⌂</span> Home
+            </a>
 
-    <div class="song-grid" id="songGrid">
-        <p>Loading music...</p>
-    </div>
-</section>
+            <a href="#musicLibrary" class="nav-link" data-nav="search">
+                <span>⌕</span> Search
+            </a>
+
+            <a href="#createdPlaylists" class="nav-link" data-nav="library">
+                <span>▤</span> Your Library
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section">
+
+            <h3>Your Collection</h3>
+
+            <button class="sidebar-action" type="button" data-nav="create">
+                <span>＋</span> Create Playlist
+            </button>
+
+            <button class="sidebar-action" type="button" data-nav="favorites">
+                <span>♡</span> Favourite Songs
+            </button>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <p>Playlist Studio</p>
+            <small>Your music, your way.</small>
+        </div>
+
+    </aside>
 
 
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-                <!-- ==============================
-                     YOUR CREATED PLAYLISTS
-                ============================== -->
+        <!-- TOP BAR -->
+        <header class="topbar">
 
-                <section class="content-section created-playlists-section">
+            <div class="navigation-buttons">
 
-                    <div class="section-heading">
+                <button type="button" aria-label="Go back">
+                    ‹
+                </button>
 
-                        <h2>Your Playlists</h2>
+                <button type="button" aria-label="Go forward">
+                    ›
+                </button>
 
-                        <span id="playlistCount">
-                            0 playlists
-                        </span>
+            </div>
 
-                    </div>
+            <div class="topbar-actions">
+                <span class="profile-avatar">S</span>
+                <span class="profile-name">My Account</span>
+            </div>
 
-                    <div class="playlist-grid" id="playlistGrid">
+        </header>
 
-                        <div class="empty-state">
 
-                            <div class="empty-icon">♫</div>
+        <!-- DASHBOARD -->
+        <section class="dashboard" id="dashboard">
 
-                            <h3>No playlists created yet</h3>
+            <!-- WELCOME SECTION -->
+            <div class="welcome-section">
 
-                            <p>
-                                Create your first playlist to start
-                                organizing your music.
-                            </p>
+                <p class="welcome-label">
+                    YOUR PERSONAL MUSIC SPACE
+                </p>
 
+                <h1>Good evening!</h1>
+
+                <p>
+                    Organize your favourite music and create
+                    playlists that match your mood.
+                </p>
+
+                <button class="primary-button" type="button">
+                    + Create Playlist
+                </button>
+
+            </div>
+
+
+            <!-- QUICK ACCESS -->
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <h2>Quick Access</h2>
+                    <a href="#createdPlaylists">See all</a>
+                </div>
+
+                <div class="playlist-grid">
+
+                    <article class="playlist-card">
+                        <div class="playlist-cover cover-one">♫</div>
+                        <div class="playlist-info">
+                            <h3>My Favorites</h3>
+                            <p>Your favourite music collection</p>
                         </div>
+                    </article>
 
-                    </div>
+                    <article class="playlist-card">
+                        <div class="playlist-cover cover-two">☀</div>
+                        <div class="playlist-info">
+                            <h3>Morning Vibes</h3>
+                            <p>Start your day with music</p>
+                        </div>
+                    </article>
 
-                </section>
+                    <article class="playlist-card">
+                        <div class="playlist-cover cover-three">♪</div>
+                        <div class="playlist-info">
+                            <h3>Relax & Chill</h3>
+                            <p>Music for peaceful moments</p>
+                        </div>
+                    </article>
 
+                    <article class="playlist-card">
+                        <div class="playlist-cover cover-four">✦</div>
+                        <div class="playlist-info">
+                            <h3>Workout Mix</h3>
+                            <p>Music to keep you moving</p>
+                        </div>
+                    </article>
 
-<!-- PLAYLIST DETAILS SECTION -->
-
-<section class="content-section playlist-details-section" id="playlistDetails" hidden>
-
-    <div class="section-heading">
-        <div>
-            <h2 id="detailsPlaylistName">Playlist Name</h2>
-            <p id="detailsPlaylistDescription"></p>
-        </div>
-
-        <button type="button" class="back-button" id="backToPlaylistsButton">
-            ← Back to Playlists
-        </button>
-    </div>
-
-    <div class="playlist-song-list" id="playlistSongList">
-        <div class="empty-state">
-            <h3>No songs in this playlist yet</h3>
-            <p>Explore Music and add your favourite songs.</p>
-        </div>
-    </div>
-
-</section>
-
+                </div>
 
             </section>
-            <!-- END DASHBOARD -->
-
-        </main>
-
-    </div>
 
 
-    <!-- ==============================
-         CREATE PLAYLIST MODAL
-    ============================== -->
+            <!-- RECENTLY UPDATED -->
+            <section class="content-section">
 
-    <div class="modal-overlay" id="playlistModal" hidden>
+                <div class="section-heading">
+                    <h2>Recently Updated</h2>
+                    <a href="#createdPlaylists">See all</a>
+                </div>
 
-        <section
-            class="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modalTitle"
-        >
+                <div class="empty-state">
 
-            <div class="modal-header">
+                    <div class="empty-icon">♫</div>
 
-                <h2 id="modalTitle">
-                    Create a Playlist
-                </h2>
+                    <h3>Your music journey starts here</h3>
 
-                <button
-                    type="button"
-                    class="close-modal"
-                    id="closeModalButton"
-                    aria-label="Close create playlist window"
-                >
-                    &times;
-                </button>
-
-            </div>
-
-
-            <form id="playlistForm">
-
-                <!-- PLAYLIST NAME -->
-
-                <div class="form-group">
-
-                    <label for="playlistName">
-                        Playlist Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="playlistName"
-                        name="playlistName"
-                        placeholder="e.g. My Favourite Songs"
-                        maxlength="50"
-                        required
-                    >
+                    <p>
+                        Create your first playlist and organize
+                        the songs you love.
+                    </p>
 
                 </div>
 
+            </section>
 
-                <!-- DESCRIPTION -->
 
-                <div class="form-group">
+            <!-- MUSIC LIBRARY -->
+            <section class="content-section music-library-section" id="musicLibrary">
 
-                    <label for="playlistDescription">
-                        Description
-                    </label>
+                <div class="section-heading">
 
-                    <textarea
-                        id="playlistDescription"
-                        name="playlistDescription"
-                        placeholder="Describe your playlist..."
-                        maxlength="200"
-                        rows="3"
-                    ></textarea>
+                    <div>
+                        <h2>Explore Music</h2>
+                        <p>Discover songs for your playlists.</p>
+                    </div>
+
+                    <span id="songCount">12 songs</span>
 
                 </div>
 
+                <div class="music-toolbar">
 
-                <!-- COVER COLOUR -->
+                    <div class="music-search-wrapper">
 
-                <div class="form-group">
+                        <input
+                            type="search"
+                            id="songSearch"
+                            placeholder="Search songs, artists, albums..."
+                            aria-label="Search music"
+                        >
 
-                    <label for="playlistCover">
-                        Choose Cover Colour
-                    </label>
+                        <button type="button" id="clearMusicSearch">
+                            Clear
+                        </button>
 
-                    <select
-                        id="playlistCover"
-                        name="playlistCover"
-                    >
+                    </div>
 
-                        <option value="green">Green</option>
-                        <option value="orange">Orange</option>
-                        <option value="blue">Blue</option>
-                        <option value="purple">Purple</option>
-                        <option value="pink">Pink</option>
-
+                    <select id="genreFilter" aria-label="Filter songs by genre">
+                        <option value="All">All Genres</option>
+                        <option value="Pop">Pop</option>
+                        <option value="Indie">Indie</option>
+                        <option value="Electronic">Electronic</option>
+                        <option value="Alternative">Alternative</option>
+                        <option value="R&B">R&B</option>
+                        <option value="Acoustic">Acoustic</option>
+                        <option value="Rock">Rock</option>
                     </select>
 
                 </div>
 
+                <div class="song-grid" id="songGrid">
+                    <p>Loading music...</p>
+                </div>
 
-                <!-- ERROR MESSAGE -->
-
-                <p
-                    id="formError"
-                    class="form-error"
-                    role="alert"
-                ></p>
+            </section>
 
 
-                <!-- FORM BUTTONS -->
+            <!-- CREATED PLAYLISTS -->
+            <section
+                class="content-section created-playlists-section"
+                id="createdPlaylists"
+            >
 
-                <div class="modal-actions">
+                <div class="section-heading">
 
-                    <button
-                        type="button"
-                        class="cancel-button"
-                        id="cancelModalButton"
-                    >
-                        Cancel
-                    </button>
+                    <h2>Your Playlists</h2>
 
-                   <button type="submit" class="primary-button" id="savePlaylistButton">
-    Create Playlist
-</button>
+                    <span id="playlistCount">0 playlists</span>
 
                 </div>
 
-            </form>
+                <div class="playlist-toolbar">
+
+                    <input
+                        type="search"
+                        id="playlistSearch"
+                        placeholder="Search your playlists..."
+                        aria-label="Search your playlists"
+                    >
+
+                    <select id="playlistSort" aria-label="Sort playlists">
+                        <option value="newest">Recently Created</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name (A–Z)</option>
+                        <option value="songs">Most Songs</option>
+                    </select>
+
+                    <select
+                        id="playlistFavoriteFilter"
+                        aria-label="Filter playlists"
+                    >
+                        <option value="all">All Playlists</option>
+                        <option value="favorites">Favorites Only</option>
+                    </select>
+
+                </div>
+
+                <div class="playlist-grid" id="playlistGrid">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">♫</div>
+                        <h3>No playlists created yet</h3>
+                        <p>
+                            Create your first playlist to start
+                            organizing your music.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLAYLIST DETAILS -->
+            <section
+                class="content-section playlist-details-section"
+                id="playlistDetails"
+                hidden
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2 id="detailsPlaylistName">Playlist Name</h2>
+                        <p id="detailsPlaylistDescription"></p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="back-button"
+                        id="backToPlaylistsButton"
+                    >
+                        ← Back to Playlists
+                    </button>
+
+                </div>
+
+                <div class="playlist-song-list" id="playlistSongList">
+
+                    <div class="empty-state">
+                        <h3>No songs in this playlist yet</h3>
+                        <p>Explore Music and add your favourite songs.</p>
+                    </div>
+
+                </div>
+
+            </section>
 
         </section>
+        <!-- END DASHBOARD -->
 
-    </div>
+    </main>
+
+</div>
+
+
+<!-- CREATE / EDIT PLAYLIST MODAL -->
+<div class="modal-overlay" id="playlistModal" hidden>
+
+    <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+    >
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">Create a Playlist</h2>
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeModalButton"
+                aria-label="Close create playlist window"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="playlistForm">
+
+            <!-- PLAYLIST NAME -->
+            <div class="form-group">
+
+                <label for="playlistName">
+                    Playlist Name
+                </label>
+
+                <input
+                    type="text"
+                    id="playlistName"
+                    name="playlistName"
+                    placeholder="e.g. My Favourite Songs"
+                    maxlength="50"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div class="form-group">
+
+                <label for="playlistDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="playlistDescription"
+                    name="playlistDescription"
+                    placeholder="Describe your playlist..."
+                    maxlength="200"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+
+            <!-- COVER COLOUR -->
+            <div class="form-group">
+
+                <label for="playlistCover">
+                    Choose Cover Colour
+                </label>
+
+                <select id="playlistCover" name="playlistCover">
+
+                    <option value="green">Green</option>
+                    <option value="orange">Orange</option>
+                    <option value="blue">Blue</option>
+                    <option value="purple">Purple</option>
+                    <option value="pink">Pink</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+            <p
+                id="formError"
+                class="form-error"
+                role="alert"
+            ></p>
+
+
+            <!-- FORM BUTTONS -->
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    id="cancelModalButton"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="savePlaylistButton"
+                >
+                    Create Playlist
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
 
 </body>
-
 </html>

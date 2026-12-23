@@ -202,3 +202,31 @@
     }
 
 }
+
+
+/* ==============================
+   FIXED SIDEBAR NAVIGATION
+============================== */
+
+@media (min-width: 769px) {
+
+    .app-container {
+        align-items: flex-start;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        min-height: 100vh;
+        flex-shrink: 0;
+        align-self: flex-start;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .main-content {
+        min-width: 0;
+    }
+
+}
