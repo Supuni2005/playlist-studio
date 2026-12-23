@@ -5,29 +5,76 @@
 
 window.PlaylistManager = {
 
+    // ==============================
+    // GET ALL PLAYLISTS
+    // ==============================
+
     getAll() {
         return window.PlaylistStorage.getPlaylists();
     },
 
-    create(name, description, cover) {
+    // ==============================
+    // VALIDATE PLAYLIST NAME
+    // ==============================
 
-        const playlists = this.getAll();
+    validateName(name, playlists, currentId = null) {
+
+        if (typeof name !== "string" || !name.trim()) {
+            return {
+                success: false,
+                message: "Please enter a playlist name."
+            };
+        }
+
+        const trimmedName = name.trim();
+
+        if (trimmedName.length > 50) {
+            return {
+                success: false,
+                message: "Playlist names cannot exceed 50 characters."
+            };
+        }
 
         const duplicate = playlists.some(
             playlist =>
-                playlist.name.toLowerCase() === name.toLowerCase()
+                playlist.id !== currentId &&
+                typeof playlist.name === "string" &&
+                playlist.name.trim().toLowerCase() ===
+                    trimmedName.toLowerCase()
         );
 
         if (duplicate) {
             return {
                 success: false,
-                message: "A playlist with this name already exists."
+                message: currentId
+                    ? "Another playlist already uses this name."
+                    : "A playlist with this name already exists."
             };
+        }
+
+        return {
+            success: true,
+            name: trimmedName
+        };
+    },
+
+    // ==============================
+    // CREATE PLAYLIST
+    // ==============================
+
+    create(name, description, cover) {
+
+        const playlists = this.getAll();
+
+        const validation = this.validateName(name, playlists);
+
+        if (!validation.success) {
+            return validation;
         }
 
         const newPlaylist = {
             id: Date.now().toString(),
-            name,
+            name: validation.name,
             description,
             cover,
             songs: [],
@@ -51,6 +98,10 @@ window.PlaylistManager = {
         };
     },
 
+    // ==============================
+    // UPDATE PLAYLIST
+    // ==============================
+
     update(id, name, description, cover) {
 
         const playlists = this.getAll();
@@ -64,20 +115,13 @@ window.PlaylistManager = {
             };
         }
 
-        const duplicate = playlists.some(
-            item =>
-                item.id !== id &&
-                item.name.toLowerCase() === name.toLowerCase()
-        );
+        const validation = this.validateName(name, playlists, id);
 
-        if (duplicate) {
-            return {
-                success: false,
-                message: "Another playlist already uses this name."
-            };
+        if (!validation.success) {
+            return validation;
         }
 
-        playlist.name = name;
+        playlist.name = validation.name;
         playlist.description = description;
         playlist.cover = cover;
         playlist.updatedAt = new Date().toISOString();
@@ -94,6 +138,10 @@ window.PlaylistManager = {
             playlist
         };
     },
+
+    // ==============================
+    // DELETE PLAYLIST
+    // ==============================
 
     delete(id) {
 
@@ -119,6 +167,10 @@ window.PlaylistManager = {
 
         return { success: true };
     },
+
+    // ==============================
+    // TOGGLE FAVORITE
+    // ==============================
 
     toggleFavorite(id) {
 
@@ -151,6 +203,10 @@ window.PlaylistManager = {
         };
     },
 
+    // ==============================
+    // GET PLAYLIST SONGS
+    // ==============================
+
     getSongs(playlistId) {
 
         const playlists = this.getAll();
@@ -165,6 +221,10 @@ window.PlaylistManager = {
 
         return playlist.songs || [];
     },
+
+    // ==============================
+    // ADD SONG
+    // ==============================
 
     addSong(playlistId, songId) {
 
@@ -221,6 +281,10 @@ window.PlaylistManager = {
         };
     },
 
+    // ==============================
+    // REMOVE SONG
+    // ==============================
+
     removeSong(playlistId, songId) {
 
         const playlists = this.getAll();
@@ -265,7 +329,7 @@ window.PlaylistManager = {
     },
 
     // ==============================
-    // REORDER SONGS IN A PLAYLIST
+    // REORDER SONGS
     // ==============================
 
     reorderSongs(playlistId, fromIndex, toIndex) {
