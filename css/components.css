@@ -932,3 +932,30 @@ a:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 3px;
 }
+
+/* ==============================
+   ACCESSIBLE FORM VALIDATION
+============================== */
+
+.field-error {
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 6px;
+    min-height: 0;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border: 2px solid #ff6b6b;
+    outline: none;
+}
+
+.form-group input[aria-invalid="true"]:focus,
+.form-group textarea[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+.form-group input[aria-invalid="false"],
+.form-group textarea[aria-invalid="false"] {
+    border-color: #444;
+}

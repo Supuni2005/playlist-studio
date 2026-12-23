@@ -395,13 +395,20 @@
                 </label>
 
                 <input
-                    type="text"
-                    id="playlistName"
-                    name="playlistName"
-                    placeholder="e.g. My Favourite Songs"
-                    maxlength="50"
-                    required
-                >
+    type="text"
+    id="playlistName"
+    name="playlistName"
+    placeholder="e.g. My Favourite Songs"
+    maxlength="50"
+    required
+    aria-describedby="playlistNameError"
+    aria-invalid="false"
+>
+<p
+    id="playlistNameError"
+    class="field-error"
+    aria-live="polite"
+></p>
 
             </div>
 
@@ -414,12 +421,19 @@
                 </label>
 
                 <textarea
-                    id="playlistDescription"
-                    name="playlistDescription"
-                    placeholder="Describe your playlist..."
-                    maxlength="200"
-                    rows="3"
-                ></textarea>
+    id="playlistDescription"
+    name="playlistDescription"
+    placeholder="Describe your playlist..."
+    maxlength="200"
+    rows="3"
+    aria-describedby="playlistDescriptionError"
+    aria-invalid="false"
+></textarea>
+<p
+    id="playlistDescriptionError"
+    class="field-error"
+    aria-live="polite"
+></p>
 
             </div>
 
@@ -446,10 +460,12 @@
 
             <!-- ERROR MESSAGE -->
             <p
-                id="formError"
-                class="form-error"
-                role="alert"
-            ></p>
+    id="formError"
+    class="form-error"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+></p>
 
 
             <!-- FORM BUTTONS -->

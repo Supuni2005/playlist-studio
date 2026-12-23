@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const descriptionInput = document.getElementById("playlistDescription");
     const coverInput = document.getElementById("playlistCover");
 
+    const nameError = document.getElementById("playlistNameError");
+    const descriptionError = document.getElementById("playlistDescriptionError");
     const errorMessage = document.getElementById("formError");
 
     const closeButton = document.getElementById("closeModalButton");
@@ -24,6 +26,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let previousFocus = null;
     let editingPlaylistId = null;
+
+    // ==============================
+    // CLEAR VALIDATION ERRORS
+    // ==============================
+
+    function clearValidationErrors() {
+
+        nameError.textContent = "";
+        descriptionError.textContent = "";
+        errorMessage.textContent = "";
+
+        nameInput.setAttribute("aria-invalid", "false");
+        descriptionInput.setAttribute("aria-invalid", "false");
+
+    }
+
+    // ==============================
+    // SHOW FIELD ERROR
+    // ==============================
+
+    function showFieldError(input, errorElement, message) {
+
+        errorElement.textContent = message;
+
+        input.setAttribute("aria-invalid", "true");
+
+        input.focus();
+
+    }
 
     // ==============================
     // OPEN CREATE MODAL
@@ -40,11 +71,12 @@ document.addEventListener("DOMContentLoaded", function () {
         modalTitle.textContent = "Create a Playlist";
         saveButton.textContent = "Create Playlist";
 
-        errorMessage.textContent = "";
+        clearValidationErrors();
 
         modal.hidden = false;
 
         nameInput.focus();
+
     }
 
     // ==============================
@@ -75,11 +107,12 @@ document.addEventListener("DOMContentLoaded", function () {
         modalTitle.textContent = "Edit Playlist";
         saveButton.textContent = "Save Changes";
 
-        errorMessage.textContent = "";
+        clearValidationErrors();
 
         modal.hidden = false;
 
         nameInput.focus();
+
     }
 
     // ==============================
@@ -94,13 +127,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         editingPlaylistId = null;
 
-        errorMessage.textContent = "";
+        clearValidationErrors();
 
         if (previousFocus && document.contains(previousFocus)) {
             previousFocus.focus();
         }
 
         previousFocus = null;
+
     }
 
     // ==============================
@@ -180,6 +214,30 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // ==============================
+    // CLEAR ERRORS WHEN USER TYPES
+    // ==============================
+
+    nameInput.addEventListener("input", function () {
+
+        nameError.textContent = "";
+
+        nameInput.setAttribute("aria-invalid", "false");
+
+        errorMessage.textContent = "";
+
+    });
+
+    descriptionInput.addEventListener("input", function () {
+
+        descriptionError.textContent = "";
+
+        descriptionInput.setAttribute("aria-invalid", "false");
+
+        errorMessage.textContent = "";
+
+    });
+
+    // ==============================
     // SAVE PLAYLIST
     // ==============================
 
@@ -187,20 +245,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         event.preventDefault();
 
+        clearValidationErrors();
+
         const name = nameInput.value.trim();
         const description = descriptionInput.value.trim();
         const cover = coverInput.value;
 
-        errorMessage.textContent = "";
+        // Validate playlist name
 
         if (!name) {
 
-            errorMessage.textContent =
-                "Please enter a playlist name.";
-
-            nameInput.focus();
+            showFieldError(
+                nameInput,
+                nameError,
+                "Please enter a playlist name."
+            );
 
             return;
+
         }
 
         let result;
@@ -228,9 +290,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             errorMessage.textContent = result.message;
 
+            nameInput.setAttribute("aria-invalid", "true");
+
             nameInput.focus();
 
             return;
+
         }
 
         window.PlaylistUI.renderPlaylists();
