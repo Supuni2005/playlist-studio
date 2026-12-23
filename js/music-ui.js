@@ -6,6 +6,34 @@ document.addEventListener("DOMContentLoaded", function () {
     const searchInput = document.getElementById("songSearch");
     const genreFilter = document.getElementById("genreFilter");
     const clearSearchButton = document.getElementById("clearMusicSearch");
+    const announcements = document.getElementById("accessibilityAnnouncements");
+
+    if (
+        !songGrid ||
+        !songCount ||
+        !searchInput ||
+        !genreFilter
+    ) {
+        console.error("Music library elements could not be found.");
+        return;
+    }
+
+    let announcementTimeout;
+
+    // Screen reader announcements
+    function announce(message) {
+
+        if (!announcements) return;
+
+        clearTimeout(announcementTimeout);
+
+        announcements.textContent = "";
+
+        announcementTimeout = setTimeout(() => {
+            announcements.textContent = message;
+        }, 100);
+
+    }
 
     // Display songs
     function renderSongs(songs) {
@@ -16,12 +44,26 @@ document.addEventListener("DOMContentLoaded", function () {
             `${songs.length} ${songs.length === 1 ? "song" : "songs"}`;
 
         if (songs.length === 0) {
-            songGrid.innerHTML = `
-                <div class="song-empty-state">
-                    <h3>No songs found</h3>
-                    <p>Try another search or genre.</p>
-                </div>
-            `;
+
+            const emptyState = document.createElement("div");
+            emptyState.className = "song-empty-state";
+
+            const heading = document.createElement("h3");
+            const description = document.createElement("p");
+
+            if (window.SongManager.getAll().length === 0) {
+                heading.textContent = "Music library is empty";
+                description.textContent =
+                    "There are currently no songs available.";
+            } else {
+                heading.textContent = "No songs found";
+                description.textContent =
+                    "Try another search term or select a different genre.";
+            }
+
+            emptyState.append(heading, description);
+            songGrid.appendChild(emptyState);
+
             return;
         }
 
@@ -31,7 +73,8 @@ document.addEventListener("DOMContentLoaded", function () {
             card.className = "song-card";
 
             const cover = document.createElement("div");
-            cover.className = `song-cover cover-${song.cover}`;
+
+            cover.className = `song-cover cover-${song.cover || "one"}`;
             cover.textContent = "♫";
             cover.setAttribute("aria-hidden", "true");
 
@@ -39,17 +82,17 @@ document.addEventListener("DOMContentLoaded", function () {
             info.className = "song-info";
 
             const title = document.createElement("h3");
-            title.textContent = song.title;
+            title.textContent = song.title || "Unknown Title";
 
             const artist = document.createElement("p");
-            artist.textContent = song.artist;
+            artist.textContent = song.artist || "Unknown Artist";
 
             const album = document.createElement("p");
-            album.textContent = song.album;
+            album.textContent = song.album || "Unknown Album";
 
             const genre = document.createElement("span");
             genre.className = "song-genre";
-            genre.textContent = song.genre;
+            genre.textContent = song.genre || "Unknown Genre";
 
             const addButton = document.createElement("button");
             addButton.type = "button";
@@ -59,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             addButton.setAttribute(
                 "aria-label",
-                `Add ${song.title} to a playlist`
+                `Add ${song.title || "song"} to a playlist`
             );
 
             info.append(title, artist, album, genre, addButton);
@@ -67,23 +110,27 @@ document.addEventListener("DOMContentLoaded", function () {
             songGrid.appendChild(card);
 
         });
+
     }
 
     // Search and genre filtering
     function updateSongDisplay() {
 
-        const query = searchInput.value.trim();
+        const query = searchInput.value;
         const genre = genreFilter.value;
 
-        let songs = window.SongManager.search(query);
-
-        if (genre !== "All") {
-            songs = songs.filter(
-                song => song.genre === genre
-            );
-        }
+        const songs = window.SongManager.filter(query, genre);
 
         renderSongs(songs);
+
+        if (query.trim() || genre !== "All") {
+
+            announce(
+                `${songs.length} ${songs.length === 1 ? "song" : "songs"} found.`
+            );
+
+        }
+
     }
 
     // Search events
@@ -101,6 +148,8 @@ document.addEventListener("DOMContentLoaded", function () {
             updateSongDisplay();
 
             searchInput.focus();
+
+            announce("Search and genre filters cleared. All songs displayed.");
 
         });
 
@@ -161,6 +210,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Initial display
-    renderSongs(window.SongManager.getAll());
+    updateSongDisplay();
 
 });
