@@ -959,3 +959,60 @@ a:focus-visible {
 .form-group textarea[aria-invalid="false"] {
     border-color: #444;
 }
+
+
+/* ==============================
+   FINAL MUSIC LIBRARY RESPONSIVE FIX
+============================== */
+
+/* Tablets and mobile devices */
+@media (max-width: 768px) {
+
+    .music-library-section .song-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .music-library-section .song-card {
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .music-library-section .song-info h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .music-library-section .add-song-button {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+
+    .music-library-section .song-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .music-library-section .song-card {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .music-library-section .song-info h3 {
+        font-size: 16px;
+    }
+
+    .music-library-section .add-song-button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+}

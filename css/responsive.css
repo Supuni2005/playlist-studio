@@ -230,3 +230,52 @@
     }
 
 }
+
+
+/* ==============================
+   RESPONSIVE MUSIC LIBRARY
+============================== */
+
+/* Tablets and mobile devices */
+@media (max-width: 550px) {
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .music-library-section {
+        min-width: 0;
+    }
+
+    .song-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .song-card {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .song-card h3,
+    .song-card p {
+        overflow-wrap: anywhere;
+    }
+
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+
+    .song-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .song-card {
+        width: 100%;
+    }
+
+}
+
